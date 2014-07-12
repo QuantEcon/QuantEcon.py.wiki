@@ -1,0 +1,10 @@
+#### QuantEcon adheres to the numpydoc convension
+
+The definitive resource is `here <https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt>`_
+
+The following example covers common use cases 
+
+.. code-block:: python
+
+def foo():
+    pass
