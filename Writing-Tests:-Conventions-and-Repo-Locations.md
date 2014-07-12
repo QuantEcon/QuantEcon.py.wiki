@@ -1,7 +1,7 @@
-Writing Tests for QuantEcon
----------------------------
+Writing Tests for quantecon
+----------------------------
 
-The QuantEcon Project uses the popular [Nose](https://nose.readthedocs.org/en/latest/) package for managing project test suites and test cases. Despite the ability for automatic test discovery within the repository, the project would like to adhere to the following conventions to facilitate the ease of maintenance and management of test cases etc. 
+The quantecon package uses the [Nose](https://nose.readthedocs.org/en/latest/) package for managing project test suites and test cases. Despite the ability for automatic test discovery within the repository, theis project adheres to the following conventions to facilitate the ease of maintenance and management of test cases etc. 
 
 1. The location of test ``.py`` files is: ``quantecon/tests/``
 2. Test Files should be prepended with ``test_`` followed by module name (i.e. tests for asset_pricing.py should be found in ``tests/test_asset_pricing.py``)
