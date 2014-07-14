@@ -1,9 +1,0 @@
-**QuantEcon adheres to the numpydoc convension**
-
-The definitive resource is `here <https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt>`_
-
-Here are two useful examples
-
-* `Example 1 <http://sphinxcontrib-napoleon.readthedocs.org/en/latest/example_numpy.html>`_
-
-* `Example 2 <https://github.com/numpy/numpy/blob/master/doc/example.py>`_
