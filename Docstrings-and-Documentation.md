@@ -23,7 +23,7 @@ For a detailed description of the `numpydoc` standard, see [numpy's actual descr
 
 The sections for a class are the same, except instead of a `Returns` section there is an `Attribute` section that defines all attributes of the class.
 
-For some examples see the [Examples](#Examples) section below.
+For some examples see the [Examples](#examples) section below.
 
 ## What is a docstring?
 
