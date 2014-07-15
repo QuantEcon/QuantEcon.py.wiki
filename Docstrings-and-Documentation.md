@@ -84,9 +84,9 @@ Below is an example of such a docstring (note that to the right of each section 
 ```python
 def func(a, b, c=3):
     """
-    Short description of what the function accomplishes  && # 1
+    Short description of what the function accomplishes
 
-    Parameters  && # 2
+    Parameters
     ----------
     a : scalar, float
         Explanation of what a is used for within the function
@@ -97,7 +97,7 @@ def func(a, b, c=3):
     c : scalar, optional(default=3)
         Explanation of what c is used for within the function
 
-    Returns  && # 3
+    Returns
     -------
     ret1 : type of ret1
         Explanation of the first object returned
@@ -105,24 +105,24 @@ def func(a, b, c=3):
     ret2 : type of ret2
         Explanation of the second object returned
 
-    Notes  && # 4.2
+    Notes
     -----
     Any implementation notes that help understand how/why the function
     was written the way it was. This section is optional.
 
-    References  && # 4.3
+    References
     ----------
     In this section we include any references to papers/articles/other
     reading material or other code that we referenced when writing the
     function
 
-    Examples  && # 4.1
+    Examples
     --------
     >>> a = 130; b = [10, 20, 30]
     >>> func(a, b)
     <function output copied and pasted>
 
-    Raises  && # 4.4
+    Raises
     ------
     ValueError
         If  any parameters are equal to `None.`
