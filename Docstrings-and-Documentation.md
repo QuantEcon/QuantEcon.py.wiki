@@ -79,7 +79,7 @@ Using this syntax, a `numpydoc` style docstring for a **function** or **method**
   4. `Raises`: if the function/class might raise an exception when called, the exception along with cases under which the exception is raised should be documented.
   5. `See Also`: if the function/class is related to another object, we should specify this relation in a `See Also` section.
 
-Below is an example of such a docstring (note that to the right of each section I do `&& # x` to denote that this represents step x from above.)
+Below is an example of such a docstring
 
 ```python
 def func(a, b, c=3):
@@ -88,13 +88,13 @@ def func(a, b, c=3):
 
     Parameters
     ----------
-    a : scalar, float
+    a : scalar(float)
         Explanation of what a is used for within the function
 
-    b : array-like, float
+    b : array_like(float)
         Explanation of what a is used for within the function
 
-    c : scalar, optional(default=3)
+    c : scalar(int), optional(default=3)
         Explanation of what c is used for within the function
 
     Returns
@@ -164,20 +164,20 @@ def poly_inds(d, mu, inds=None):
 
     Parameters
     ----------
-    d : int
+    d : scalar(int)
         The number of dimensions in grid / polynomial
 
-    mu : int
+    mu : scalar(int)
         The parameter mu defining the density of the grid
 
-    inds : list (list (int)), optional (default=None)
+    inds : list(list(int)), optional(default=None)
         The Smolyak indices for parameters d and mu. Should be computed
         by calling `smol_inds(d, mu)`. If None is given, the indices
         are computed using this function call
 
     Returns
     -------
-    phi_inds : array : (int, ndim=2)
+    phi_inds : array_like(int, ndim=2)
         A two dimensional array of integers where each row specifies a
         new set of indices needed to define a Smolyak basis polynomial
 
@@ -200,45 +200,45 @@ class SmolyakGrid(object):
 
     Parameters
     ----------
-    d : int
+    d : scalar(int)
         The number of dimensions in the grid
 
-    mu : int or array(int, ndim=1, length=d)
+    mu : scalar(int) or array_like(int, ndim=1, length=d)
         The "density" parameter for the grid
 
 
     Attributes
     ----------
-    d : int
+    d : scalar(int)
         This is the dimension of grid that you are building
 
-    mu : int
+    mu : scalar(int)
         mu is a parameter that defines the fineness of grid that we
         want to build
 
-    lb : array (float, ndim=2)
+    lb : array_like(float, ndim=2)
         This is an array of the lower bounds for each dimension
 
-    ub : array (float, ndim=2)
+    ub : array_like(float, ndim=2)
         This is an array of the upper bounds for each dimension
 
-    cube_grid : array (float, ndim=2)
+    cube_grid : array_like(float, ndim=2)
         The Smolyak sparse grid on the domain :math:`[-1, 1]^d`
 
-    grid: : array (float, ndim=2)
+    grid: : array_like(float, ndim=2)
         The sparse grid, transformed to the user-specified bounds for
         the domain
 
-    inds : list (list (int))
+    inds : list(list(int))
         This is a lists of lists that contains all of the indices
 
-    B : array (float, ndim=2)
+    B : array_like(float, ndim=2)
         This is the B matrix that is used to do lagrange interpolation
 
-    B_L : array (float, ndim=2)
+    B_L : array_like(float, ndim=2)
         Lower triangle matrix of the decomposition of B
 
-    B_U : array (float, ndim=2)
+    B_U : array_like(float, ndim=2)
         Upper triangle matrix of the decomposition of B
 
     Examples
@@ -272,7 +272,7 @@ def interpolate(self, pts, interp=True, deriv=False, deriv_th=False,
 
     Parameters
     ----------
-    pts : array (float, ndim=2)
+    pts : array_like(float, ndim=2)
         A 2d array of points on which to evaluate the function. Each
         row is assumed to be a new d-dimensional point. Therefore, pts
         must have the same number of columns as ``si.SGrid.d``
@@ -297,7 +297,7 @@ def interpolate(self, pts, interp=True, deriv=False, deriv_th=False,
 
     Returns
     -------
-    rets : list (array(float))
+    rets : list(array(float))
         A list of arrays containing the objects asked for. There are 4
         possible objects that can be computed in this function. They will,
         if they are called for, always be in the following order:
@@ -309,8 +309,8 @@ def interpolate(self, pts, interp=True, deriv=False, deriv_th=False,
         directly as an array and not in a list.
 
 
-    Notes
-    -----
+    References
+    ----------
     This is a stripped down port of ``dolo.SmolyakBasic.interpolate``
 
     """
