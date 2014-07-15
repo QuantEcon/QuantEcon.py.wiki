@@ -288,7 +288,7 @@ def interpolate(self, pts, interp=True, deriv=False):
     Returns
     -------
     rets : list(array(float))
-        A list of arrays containing the objects asked for. There are 4
+        A list of arrays containing the objects asked for. There are 2
         possible objects that can be computed in this function. They will,
         if they are called for, always be in the following order:
 
