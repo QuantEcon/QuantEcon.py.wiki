@@ -10,16 +10,17 @@ Within the QuantEcon library we would like to maintain a simple and consistent f
 
 For a detailed description of the `numpydoc` standard, see [numpy's actual description](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt#documenting-classes) of the style. This should be read by each developer to make sure we understand exactly what is required and what other options we have while documenting. I will summarize the key components of that document in this file.
 
-`numpydoc` style docstrings are written in restructured text composed of a short description of the object followed by a few required and optional sections. For functions and methods, these sections are:
+`numpydoc` style docstrings are written in [restructured text](http://docutils.sourceforge.net/rst.html).  They are composed of a short description of the object followed by a few required and optional sections. For functions and methods, these sections are:
 
-* Parameters
-* Returns
-* Optional:
-  * Raises
-  * See Also
-  * Notes
-  * References
-  * Examples
+* Required
+    * Parameters
+    * Returns
+* Optional
+    * Raises
+    * See Also
+    * Notes
+    * References
+    * Examples
 
 The sections for a class are the same, except instead of a `Returns` section there is an `Attribute` section that defines all attributes of the class.
 
