@@ -264,8 +264,7 @@ class SmolyakGrid(object):
 ### Method exapmle
 
 ```python
-def interpolate(self, pts, interp=True, deriv=False, deriv_th=False,
-                deriv_X=False):
+def interpolate(self, pts, interp=True, deriv=False):
     """
     Basic Lagrange interpolation, with optional first derivatives
     (gradient)
@@ -285,15 +284,6 @@ def interpolate(self, pts, interp=True, deriv=False, deriv_th=False,
         of the points. This will have the same dimensions as pts, where
         each column represents the partial derivative with respect to
         a new dimension.
-
-    deriv_th : bool, optional(default=false)
-        Whether or not to compute the ???? derivative with respect to the
-        Smolyak polynomial coefficients (maybe?)
-
-    deriv_X : bool, optional(default=false)
-        Whether or not to compute the ???? derivative with respect to grid
-        points
-
 
     Returns
     -------
