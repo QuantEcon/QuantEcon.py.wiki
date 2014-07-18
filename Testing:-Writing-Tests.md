@@ -9,7 +9,7 @@ the current focus is on testing the library of QuantEcon functions and classes w
 
 **Extended Test Cases:** 
 
-When basic test case coverage is completed. Extended test suites will be constructed which make use of "real world" data and/or large data structures with the aid of a data file. This wiki will be updated when this test infrastructure is written. But certainly keep this in mind when writing test cases. If you think of a test that will require external data then please document it in Issue #XX.
+When basic test case coverage is completed. Extended test suites will be constructed which make use of "real world" data and/or large data structures with the aid of a data file. This wiki will be updated when this test infrastructure is written. But certainly keep this in mind when writing test cases. If you think of a test that will require external data then please document it in Issue #27.
 
 Summary
 =======
