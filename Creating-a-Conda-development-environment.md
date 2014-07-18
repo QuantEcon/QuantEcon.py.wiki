@@ -1,8 +1,8 @@
 ## Creating a Conda development environment
 
-Some people might find it useful to set up a dedicated Python environment for `QuantEcon` that is separate from the "default" Python environment that they use in your their own research.  This facilitates contributing to `QuantEcon` without worrying about corrupting the Python environment on which other work depends.
+We recommend that you set up a Python environment for developing `quantecon` that is separate from the "default" Python environment that you use in your own research.  This will allow you to contribute to `quantecon` without worrying about corrupting the Python environment on which your other work depends.
 
-Below are instructions for building a separate development environment for contributing to the `QuantEcon` package using the [Conda](http://conda.pydata.org/docs/index.html) package management system which comes bundled with the Anaconda Python distribution provided by Continuum Analytics.
+Below are instructions for building a separate development environment for contributing to the `quantecon` package using the [Conda](http://conda.pydata.org/docs/index.html) package management system which comes bundled with the Anaconda Python distribution provided by Continuum Analytics.
 
 ### Step 1:
 [Fork and clone](https://help.github.com/articles/fork-a-repo) a copy of the `quant-econ` repository on to your local machine.
@@ -11,8 +11,13 @@ Below are instructions for building a separate development environment for contr
 Create a `conda` environment called `quantecon-dev` and install all the necessary dependencies:
 
     $ conda create -n quantecon-dev pip python ipython numpy scipy sympy matplotlib pandas
-
+    
 ### Step 3:
+Install the extra dependencies required to run the IPython notebook with you Conda environment:
+
+    $ conda install jinja2 sphinx pyzmq pygments tornado nose readline
+
+### Step 4:
 Activate the `quantecon-dev` environment:
 
     $ source activate quantecon-dev
@@ -27,17 +32,17 @@ at the terminal prompt. You should see something like the following:
 
 which indicates that you are using the version of `pip` that is installed inside the `quantecon-dev` Conda environment and not the system-wide version of `pip` that you would normally use to install Python packages.
 
-### Step 4:
+### Step 5:
 Change into your local copy of the `quantecon` repo:
 
     $ cd /PATH/TO/LOCAL/CLONE/quant-econ
 
-### Step 5:
+### Step 6:
 Use `pip` to install the `quantecon` package in editable mode into the newly created `quantecon-dev` environment:
 
     $ pip install -e .
 
-### Step 6:
+### Step 7:
 Final step is to add the upstream `quant-econ` repository as a remote:
 
     $ git remote add upstream https://github.com/jstac/quant-econ.git
@@ -59,8 +64,3 @@ Note that when you are done developing `quantecon` and wish to switch back to yo
     $ source deactivate
 
 at the terminal prompt.
-
-
-
-
-
