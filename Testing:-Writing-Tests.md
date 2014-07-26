@@ -132,7 +132,7 @@ def test_mc_compute_stationary_pmatrix():
         Function:   mc_compute_stationary
     '''
     P = np.array([[0.4,0.6], [0.2,0.8]])
-    known = np.array([[0.25], [0.75]])
+    known = np.array([0.25, 0.75])
     computed = mc_compute_stationary(P)
     assert_array_equal(computed, known)
 ```
@@ -182,7 +182,7 @@ def test_mc_compute_stationary_pmatrix():
         Function:   mc_compute_stationary
     '''
     P = np.array([[0.4,0.6], [0.2,0.8]])
-    known = np.array([[0.25], [0.75]])
+    known = np.array([0.25, 0.75])
     computed = mc_compute_stationary(P)
     assert_allclose(computed, known)
 ```
@@ -194,7 +194,7 @@ Other considerations to testing include making useful test functions that can ge
 
 ```python
 
-test_set_1 = (np.array([[0.4,0.6], [0.2,0.8]]), np.array([[0.2], [0.6]]))
+test_set_1 = (np.array([[0.4,0.6], [0.2,0.8]]), np.array([0.25, 0.75]))
 
 def test_mc_compute_stationary_pmatrix(test_set):
     '''
