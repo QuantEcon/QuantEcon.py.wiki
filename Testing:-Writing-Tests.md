@@ -133,9 +133,9 @@ def test_mc_compute_stationary_pmatrix():
 	Function:   mc_compute_stationary
 	"""
 	P = np.array([[0.4,0.6], [0.2,0.8]])
-	P_known_dist = np.array([[0.25], [0.75]])
+	P_known = np.array([[0.25], [0.75]])
 	computed = mc_compute_stationary(P)
-	assert_array_equal(computed, known)
+	assert_array_equal(computed, P_known)
 ```
 
 Running this test returns
