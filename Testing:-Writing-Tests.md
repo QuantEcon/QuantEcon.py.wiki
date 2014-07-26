@@ -127,14 +127,15 @@ from numpy.testing import assert_array_equal
 from quantecon import mc_compute_stationary
 
 def test_mc_compute_stationary_pmatrix():
-    '''
-        Module:     mc_tools.py 
-        Function:   mc_compute_stationary
-    '''
-    P = np.array([[0.4,0.6], [0.2,0.8]])
-    known = np.array([0.25, 0.75])
-    computed = mc_compute_stationary(P)
-    assert_array_equal(computed, known)
+	"""
+	Test for a Known Solution 
+	Module:     mc_tools.py 
+	Function:   mc_compute_stationary
+	"""
+	P = np.array([[0.4,0.6], [0.2,0.8]])
+	P_known_dist = np.array([[0.25], [0.75]])
+	computed = mc_compute_stationary(P)
+	assert_array_equal(computed, known)
 ```
 
 Running this test returns
@@ -177,14 +178,15 @@ from numpy.testing import assert_allclose
 from quantecon import mc_compute_stationary
 
 def test_mc_compute_stationary_pmatrix():
-    '''
-        Module:     mc_tools.py 
-        Function:   mc_compute_stationary
-    '''
-    P = np.array([[0.4,0.6], [0.2,0.8]])
-    known = np.array([0.25, 0.75])
-    computed = mc_compute_stationary(P)
-    assert_allclose(computed, known)
+	"""
+	Test mc_compute_stationary for a Known Solution of Matrix P
+	Module:     mc_tools.py 
+	Function:   mc_compute_stationary
+	"""
+	P = np.array([[0.4,0.6], [0.2,0.8]])
+	P_known = np.array([0.25, 0.75])
+	computed = mc_compute_stationary(P)
+	assert_allclose(computed, P_known)
 ```
 
 Making this test more General
@@ -194,15 +196,23 @@ Other considerations to testing include making useful test functions that can ge
 
 ```python
 
-test_set_1 = (np.array([[0.4,0.6], [0.2,0.8]]), np.array([0.25, 0.75]))
+def test_mc_compute_stationary_pmatrix():
+	testset1 = (np.array([[0.4,0.6], [0.2,0.8]]), np.array([0.25, 0.75]))      	
+	check_mc_compute_stationary_pmatrix(testset1)
 
-def test_mc_compute_stationary_pmatrix(test_set):
-    '''
-        test_set  tuple(Probability Matrix, Known Solution)
-    '''
-    (P, known) = test_set
-    computed = mc_compute_stationary(P)
-    assert_array_equal(computed, known)
+def check_mc_compute_stationary_pmatrix(testset):
+	"""
+	Test mc_compute_stationary for a Known Solution of Matrix P
+	Module:     mc_tools.py 
+	Function:   mc_compute_stationary
+	
+	Arguments
+	---------
+	[1] test_set 	: 	tuple(np.array(P), np.array(known_solution))
+	"""
+	(P, known) = testset
+	computed = mc_compute_stationary(P)
+	assert_allclose(computed, known)
 
 ```
 
