@@ -1,42 +1,48 @@
 Writing Tests for QuantEcon
 ===========================
 
-As this project makes use of [nose](https://nose.readthedocs.org/en/latest/) to run tests there are a few styles one can choose when writing them. While nose is very flexible, there are some benefits when writing tests to choose an appropriate method (mainly for understanding and the organisation of tests). This wiki post aims to explore those different methods and give some guidance as to which should be used and when. 
+One prerequisite for contributions to QuantEcon is that all functions and
+methods should be paired with tests verifying that they are functioning
+correctly.  This type of [unit
+testing](http://en.wikipedia.org/wiki/Unit_testing) is almost across high
+quality software projects.  The following guide is intended to help you get
+started writing tests for functions you write for QuantEcon.
 
-**Current Focus:**
 
-the current focus is on testing the library of QuantEcon functions and classes with simple and fast "tests of logic". There can be a variety of test types that fit this category such as using simple, low-dimensional test cases with known solutions, checking function interfaces, checking results are the correct size and shape, error handling etc. 
+Writing Tests for QuantEcon
+----------------------------
 
-**Extended Test Cases:** 
+The QuantEcon package uses [Nose](https://nose.readthedocs.org/en/latest/) to manage tests. 
+We adhere to some conventions to facilitate the ease of maintenance and
+management of test cases. The main conventions are as follows:
 
-When basic test case coverage is completed. Extended test suites will be constructed which make use of "real world" data and/or large data structures with the aid of a data file. This wiki will be updated when this test infrastructure is written. But certainly keep this in mind when writing test cases. If you think of a test that will require external data then please document it in Issue #27.
+1. The location of test ``.py`` files is: ``quantecon/tests/``
+2. Test Files should be prepended with ``test_`` followed by module name (i.e.
+   tests for asset_pricing.py should be found in
+   ``tests/test_asset_pricing.py``).
+3. Test files may contain ``unittest`` classes such and/or simpler ``def
+   test_function()`` definitions which are made available by Nose.
 
-Summary
-=======
+If you use Nose style test functions, please refer to the test name
+conventions discussed below so that nose can identify them as tests.
 
-1. **Conventions**
-1. **Basic Format of Tests**
-  1. Running Tests
-  1. Assertion Methods
-1. **Example 1:** Basic Test
-  1. Making this more General
-1. **Example 2:** An Extended Example
-  1. A ``unittest.TestCase`` approach
-  1. A ``nose`` test function with decorator approach
-  1. A ``nose`` general class approach
+Also, please remember to use PEP8 naming conventions for functions and
+classes. Functions will be something like: ``def test_somefunction()`` while
+classes use camel case: ``class TestSomethingClass()``
 
-Conventions:
-============
-1. Tests are found and should be written in: ``quantecon/tests/``
-1. Test files should be prepended with ``test_`` followed by the modulename (i.e. ``test_asset_pricing.py``)
-1. Write meaningful names for test ``functions`` and/or ``classes`` and abide by the test name convention (as discussed below) so that nose can identify them as tests
-1. Remember to use PEP8 naming conventions for functions and classes. Functions will be something like: ``def test_somefunction()`` while classes use camel case: ``class TestSomethingClass()``
+If you are new to writing tests, a useful next step would be to browse some of
+the files in ``quantecon/tests/`` and learn from these examples.
+
 
 
 Basic Format of Tests
 =====================
 
-The basic premise of testing in Python is to write functions that make assertions. An assertion checks a given logical condition. If the condition is met, then the program continues onto the next line. If the condition is not met, it will trigger an Exception and issue an ``AssertionError``. There are many pre existing ``assert`` methods as is discussed in the next section. These assert methods are at the heart of writing tests as shown in the below example. 
+The basic premise of testing in Python is to write functions that make
+assertions. An assertion checks a given logical condition. If the condition is
+met, then the program continues onto the next line. If not, the assertion will
+trigger an Exception and issue an ``AssertionError``.  Here's a simple
+example:
 
 ```python
 def test_equal(a,b):
@@ -44,14 +50,24 @@ def test_equal(a,b):
     # Communicate what this Test Does In the DocString #
     This tests for equality between two arguments a and b
     '''
-    assert a==b, "Not Equal %s != %s" (a,b)
+    assert a==b, "Test failed: Arguments are not equal." (a,b)
 ```
 
-If ``a=2`` and ``b=1`` then this test would fail and raise an ``AssertionError`` with the the message string: ``Not Equal 2 != 1`` (which is after the ``,``). One nice feature of using pre-constructed assert methods is that many of them issue nicely formated message strings. Writing a message string is important as it communicates what has been tested and usually provides some contextual information as to why the test has failed. If ``a=1`` and ``b=1`` then the assert condition passes and the program continues. What nose does is run through the QuantEcon repository and collects all of the defined tests. It then proceeds to run them one by one and collects all of the ``AssertionErrors`` and provides your with a report of Passed and Failed tests. 
+If ``a=2`` and ``b=1`` then this test would fail and raise an
+``AssertionError`` with the the message string after the comma.
 
-Above is an example of a test function. There are also cases when writing test classes can be a useful approach. This is discussed in more detail in Section: ``Example 2: A More Extended Example``. 
+There are also many pre existing ``assert`` methods available, as discussed in
+more detail in the next section.
+One nice feature of using pre-constructed assert methods is
+that many of them issue nicely formated message strings. Writing a message
+string is important as it communicates what has been tested and usually
+provides some contextual information as to why the test has failed. 
 
-More in depth material on specifics of writing tests can be found in the [nose documentation](https://nose.readthedocs.org/en/latest/) and [nose - writing tests guide](http://nose.readthedocs.org/en/latest/writing_tests.html). For ``unittest`` further information can be found here at [unittest documentationn](https://docs.python.org/2/library/unittest.html)
+The role of Nose is to run through the QuantEcon repository and collects all
+of the defined tests. It then proceeds to run them one by one and collects all
+of the ``AssertionErrors`` and provides your with a report of passed and
+failed tests. 
+
 
 Running Tests
 -------------
@@ -90,7 +106,7 @@ this particular function is very useful in testing if an array matches a known s
 
 
 Example 1: A Basic Test
-=====================
+============================
 
 It is typically most convenient to write basic tests using nose test functions. When ``nose`` parses the repository looking for tests it will search for the following regular expression: ``?:^|[\\b_\\.-])[Tt]est``. What this means is that your function name must contain ``test`` or ``Test`` either at a word boundary such as ``test_somethinghere``, ``somethinghere_test``, or ``TestSomethingHere`` etc. It will also match names that have ``test`` or ``Test`` following a `-` or `_`. 
 
@@ -190,7 +206,7 @@ def test_mc_compute_stationary_pmatrix():
 ```
 
 Making this test more General
-----------------------------
+---------------------------------
 
 Other considerations to testing include making useful test functions that can generalise.  For example, to make this test a bit more usable with a larger set of P Matrices, you may want to update the test function by allowing arguments which might accept a tuple of data and the known solution ``test_set_1 = (P, know)``. Now others can also make use of this test if they want to add another (or special case) P Matrix and associated known solution by looping over a list of tuples. A simple update to this test would then look like:
 
@@ -398,10 +414,11 @@ class TestMcComputeStationaryKMRMarkovMatrix():
         assert np.allclose(np.dot(self.v, self.P), self.v, atol=self.TOL) == True, "np.allclose(np.dot(v, P), v, atol=%s) != True" % self.TOL
 ```
 
+References
+-----------
 
-Extension Topics
-----------------
 
-1. Relative Referencing for Package Modules
-1. Nose Test Generators
-1. Class Level setUp and tearDown (vs test level)
+1. [Nose Documentation](https://nose.readthedocs.org/en/latest/) 
+2. [Unittest Documentation](https://docs.python.org/2/library/unittest.html)
+3. [Writing Tests with Nose](https://nose.readthedocs.org/en/latest/writing_tests.html)
+
