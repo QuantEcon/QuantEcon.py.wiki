@@ -11,15 +11,12 @@ started writing tests for code to be included in QuantEcon.
 ## Summary
 
 The QuantEcon package uses [Nose](https://nose.readthedocs.org/en/latest/) to manage tests. 
-We adhere to some conventions to facilitate the ease of maintenance and
+We adhere to some conventions to facilitate ease of maintenance and
 management of test cases. The main conventions are as follows:
 
 1. The location of test ``.py`` files is: ``quantecon/tests/``
-2. Test Files should be prepended with ``test_`` followed by module name (i.e.
-   tests for asset_pricing.py should be found in
-   ``tests/test_asset_pricing.py``).
-3. Test files may contain ``unittest`` classes such and/or simpler ``def
-   test_function()`` definitions which are made available by Nose.
+2. Test files should be prepended with ``test_`` followed by module name (e.g.,  tests for ``asset_pricing.py`` should be found in ``tests/test_asset_pricing.py``).
+3. Test files may contain ``unittest`` classes such and/or simpler ``def test_function()`` definitions which are made available by Nose.
 
 If you use Nose style test functions, please refer to the test name
 conventions discussed below so that nose can identify them as tests.
