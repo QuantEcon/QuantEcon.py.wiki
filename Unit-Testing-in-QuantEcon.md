@@ -48,12 +48,13 @@ If ``a=2`` and ``b=1`` then this test would fail and raise an
 ### Running Tests
 
 
-Nose runs through the QuantEcon repository and collects all of the defined
-tests. It then proceeds to run them one by one and collects all of the
-``AssertionErrors`` and provides your with a report of passed and failed
-tests. 
+Nose parses Python files in the QuantEcon repository and collects all tests
+(i.e., all functions that satisfy the test naming convention discussed below).
+It then runs them one by one and provides you with a report of which passed
+and which failed.
 
-To run the test suite, you need to type ``nosetests`` at the command line, or ``nosetests -v`` for a more verbose report. 
+To run the test suite, you need to type ``nosetests`` at the command line, or
+``nosetests -v`` for a more verbose report. 
 
 
 
@@ -63,9 +64,12 @@ Perhaps the easiest way to write basic tests is using Nose test functions.
 When ``nose`` parses the repository looking for tests it will search for the
 following regular expression: ``?:^|[\\b_\\.-])[Tt]est``. What this means is
 that your function name must contain ``test`` or ``Test`` either at a word
-boundary such as ``test_somethinghere``, ``somethinghere_test``, or
-``TestSomethingHere`` etc. It will also match names that have ``test`` or
-``Test`` following a `-` or `_`. 
+boundary after an underscore or hyphen.  Examples:
+
+* ``test_somethinghere``
+* ``somethinghere_test``
+* ``TestSomethingHere`` 
+
 
 When naming your test function or class, remember to use PEP8 convention, as
 reading files that are similarly formated is less tiresome. Also make sure
