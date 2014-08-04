@@ -1,5 +1,4 @@
-Writing Tests for QuantEcon
-===========================
+# Writing Tests for QuantEcon
 
 One prerequisite for contributions to QuantEcon is that all functions and
 methods should be paired with tests verifying that they are functioning
@@ -9,8 +8,7 @@ quality software projects.  The following guide is intended to help you get
 started writing tests for functions you write for QuantEcon.
 
 
-Writing Tests for QuantEcon
-----------------------------
+## Summary
 
 The QuantEcon package uses [Nose](https://nose.readthedocs.org/en/latest/) to manage tests. 
 We adhere to some conventions to facilitate the ease of maintenance and
@@ -26,17 +24,12 @@ management of test cases. The main conventions are as follows:
 If you use Nose style test functions, please refer to the test name
 conventions discussed below so that nose can identify them as tests.
 
-Also, please remember to use PEP8 naming conventions for functions and
-classes. Functions will be something like: ``def test_somefunction()`` while
-classes use camel case: ``class TestSomethingClass()``
-
 If you are new to writing tests, a useful next step would be to browse some of
 the files in ``quantecon/tests/`` and learn from these examples.
 
 
 
-Basic Format of Tests
-=====================
+## Basic Format of Tests
 
 The basic premise of testing in Python is to write functions that make
 assertions. An assertion checks a given logical condition. If the condition is
@@ -56,41 +49,26 @@ def test_equal(a,b):
 If ``a=2`` and ``b=1`` then this test would fail and raise an
 ``AssertionError`` with the the message string after the comma.
 
-There are also many pre existing ``assert`` methods available, as discussed in
-more detail in the next section.
-One nice feature of using pre-constructed assert methods is
-that many of them issue nicely formated message strings. Writing a message
-string is important as it communicates what has been tested and usually
-provides some contextual information as to why the test has failed. 
-
-The role of Nose is to run through the QuantEcon repository and collects all
-of the defined tests. It then proceeds to run them one by one and collects all
-of the ``AssertionErrors`` and provides your with a report of passed and
-failed tests. 
 
 
-Running Tests
--------------
 
-To run the test suite you issue the following command: ``nosetests`` or ``nosetests -v`` for a more verbose report. 
+### Running Tests
 
 
-Assertion Methods
------------------
+Nose runs through the QuantEcon repository and collects all of the defined
+tests. It then proceeds to run them one by one and collects all of the
+``AssertionErrors`` and provides your with a report of passed and failed
+tests. 
 
-While it is fine to construct your own logic (and suitable messaging) for issuing assert statements using
+To run the test suite, you need to type ``nosetests`` at the command line, or ``nosetests -v`` for a more verbose report. 
 
-```python
-assert a == b, "%s != %s" % (a,b)
-```
-which is basically equivalent to constructing an if statement
 
-```python
-if not a==b:
-    raise AssertionError("%s != %s" % (a,b))
-```
+### Assertion Methods
 
-there are many predefined assert methods in other python packages that can be useful and save a lot of time. They also have the added benefit of typically issuing sensible and useful state information messages. 
+
+While it's fine to construct your own logic and messaging using ``assert``
+statements as above, note that there are also many pre-existing 
+methods available in other packages, such as   
 
 1. [unittest](https://docs.python.org/2/library/unittest.html#assert-methods)
 1. [numpy.testing](http://docs.scipy.org/doc/numpy/reference/routines.testing.html)
