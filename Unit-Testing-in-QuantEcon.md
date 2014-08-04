@@ -3,9 +3,9 @@
 One prerequisite for contributions to QuantEcon is that all functions and
 methods should be paired with tests verifying that they are functioning
 correctly.  This type of [unit
-testing](http://en.wikipedia.org/wiki/Unit_testing) is almost across high
+testing](http://en.wikipedia.org/wiki/Unit_testing) is almost universal across high
 quality software projects.  The following guide is intended to help you get
-started writing tests for functions you write for QuantEcon.
+started writing tests for code to be included in QuantEcon.
 
 
 ## Summary
@@ -29,7 +29,7 @@ the files in ``quantecon/tests/`` and learn from these examples.
 
 
 
-## Basic Format of Tests
+## Test Fundamentals
 
 The basic premise of testing in Python is to write functions that make
 assertions. An assertion checks a given logical condition. If the condition is
@@ -63,6 +63,24 @@ tests.
 To run the test suite, you need to type ``nosetests`` at the command line, or ``nosetests -v`` for a more verbose report. 
 
 
+
+### Test Function Names
+
+Perhaps the easiest way to write basic tests is using Nose test functions.
+When ``nose`` parses the repository looking for tests it will search for the
+following regular expression: ``?:^|[\\b_\\.-])[Tt]est``. What this means is
+that your function name must contain ``test`` or ``Test`` either at a word
+boundary such as ``test_somethinghere``, ``somethinghere_test``, or
+``TestSomethingHere`` etc. It will also match names that have ``test`` or
+``Test`` following a `-` or `_`. 
+
+When naming your test function or class, remember to use PEP8 convention, as
+reading files that are similarly formated is less tiresome. Also make sure
+your clearly indicate what part of a module (be it a function or class etc.)
+that your test suite is testing. 
+
+
+
 ### Assertion Methods
 
 
@@ -85,25 +103,12 @@ This particular function is useful in testing if an array matches a known
 solution, allowing for a degree of tolerance through the ``rtol=`` relative
 tolerance or ``atol=`` absolute tolerance keyword arguments. 
 
-### Test Function Names
 
-Perhaps the easiest way to write basic tests is using Nose test functions.
-When ``nose`` parses the repository looking for tests it will search for the
-following regular expression: ``?:^|[\\b_\\.-])[Tt]est``. What this means is
-that your function name must contain ``test`` or ``Test`` either at a word
-boundary such as ``test_somethinghere``, ``somethinghere_test``, or
-``TestSomethingHere`` etc. It will also match names that have ``test`` or
-``Test`` following a `-` or `_`. 
-
-When naming your test function or class, remember to use PEP8 convention, as
-reading files that are similarly formated is less tiresome. Also make sure
-your clearly indicate what part of a module (be it a function or class etc.)
-that your test suite is testing. 
 
 
 ## Example 1: A Basic Test
 
-Let's now look at an extended example,  concerning a basic test for the
+Now let's now look at an extended example,  concerning a basic test for the
 ``mc_compute_startionary`` function from the ``mc_tools.py`` module.  
 We will use a known matrix and compute it's stationary distribution.  
 
@@ -160,7 +165,10 @@ Arrays are not equal
  y: array([ 0.25,  0.75])
 ```
 
-This test actually fails! Why? This is because computed results and perfect analytical results are often very close but not quite equal. Let's take a look at what the variable ``computed`` looks like in this case (by returning it and having a look using IPython) :
+This test actually fails! Why? This is because computed results and perfect
+analytical results are often very close but not quite equal. Let's take a look
+at what the variable ``computed`` looks like in this case (by returning it and
+having a look using IPython) :
 
 ```python
 In [1]: computed
@@ -172,9 +180,15 @@ Out[3]: 0.75
 In [4]: computed == known
 Out[4]: array([False,  True], dtype=bool)
 ```
-As you can see the test results really are the same and numerical exactness in computing the results in this case is an issue. That's why numpy.testing also has asserts such as ``assert_allclose`` where you can set a relative tolerance and absolute tolerance through the keyword arguments ``rtol=`` and ``atol=`` (default values: rtol=1e-07, atol=0)
+
+As you can see the test results really are the same and numerical exactness in
+computing the results in this case is an issue. That's why numpy.testing also
+has asserts such as ``assert_allclose`` where you can set a relative tolerance
+and absolute tolerance through the keyword arguments ``rtol=`` and ``atol=``
+(default values: rtol=1e-07, atol=0)
  
-Updating the test to make use of ``assert_allclose`` will produce the expected result due to the small difference in relative values. 
+Updating the test to make use of ``assert_allclose`` will produce the expected
+result due to the small difference in relative values. 
 
 ```python
 # Check required infrastructure is imported
@@ -196,10 +210,16 @@ def test_mc_compute_stationary_pmatrix():
 	assert_allclose(computed, P_known)
 ```
 
-Making this test more General
----------------------------------
+### Making this test more General
 
-Other considerations to testing include making useful test functions that can generalise.  For example, to make this test a bit more usable with a larger set of P Matrices, you may want to update the test function by allowing arguments which might accept a tuple of data and the known solution ``test_set_1 = (P, know)``. Now others can also make use of this test if they want to add another (or special case) P Matrix and associated known solution by looping over a list of tuples. A simple update to this test would then look like:
+Other considerations to testing include making useful test functions that can
+generalise.  For example, to make this test a bit more usable with a larger
+set of P Matrices, you may want to update the test function by allowing
+arguments which might accept a tuple of data and the known solution
+``test_set_1 = (P, know)``. Now others can also make use of this test if they
+want to add another (or special case) P Matrix and associated known solution
+by looping over a list of tuples. A simple update to this test would then look
+like:
 
 ```python
 
@@ -224,11 +244,19 @@ def check_mc_compute_stationary_pmatrix(testset):
 ```
 
 
-Example 2: An Extended Example
-===================================
-As a more extended example, we will make use of ``mc_tools.py`` and write some tests for the ``mc_compute_stationary`` function that requires some setup prior to running a test. This test is constructed from an example written by https://github.com/oyamad/test_mc_compute_stationary and compares three different approaches to demonstrate some benefits to using classes to organise the tests. As you will see in this example one big advantage to using classes is that you can specify ``setUp`` and ``tearDown`` functions which ensure each test is run in a consistent environment and state. 
+## Example 2: An Extended Example
 
-So let's setup our test file (assuming it didn't already exist) which we would call ``test_mc_tools.py`` and place it in the ``tests/`` directory:
+As a more extended example, we will make use of ``mc_tools.py`` and write some
+tests for the ``mc_compute_stationary`` function that requires some setup
+prior to running a test. This test is constructed from an example written by
+https://github.com/oyamad/test_mc_compute_stationary and compares three
+different approaches to demonstrate some benefits to using classes to organise
+the tests. As you will see in this example one big advantage to using classes
+is that you can specify ``setUp`` and ``tearDown`` functions which ensure each
+test is run in a consistent environment and state. 
+
+So let's setup our test file (assuming it didn't already exist) which we would
+call ``test_mc_tools.py`` and place it in the ``tests/`` directory:
 
 ```python
 """
@@ -250,7 +278,10 @@ import unittest
 from ..mc_tools import mc_compute_stationary    # An example of using relative references within a package #
 ```
 
-Sometimes Supporting Test Functions may be required for Generating Markov Matrices such as the KMR Model. However more often then not these ``support`` functions can be imported from the project. This can make it clearer regarding what is actually acting as ``input`` into the test cases. 
+Sometimes Supporting Test Functions may be required for Generating Markov
+Matrices such as the KMR Model. However more often then not these ``support``
+functions can be imported from the project. This can make it clearer regarding
+what is actually acting as ``input`` into the test cases. 
 
 ```python
 def KMRMarkovMatrixSequential(N, p, epsilon):
@@ -284,8 +315,7 @@ def KMRMarkovMatrixSequential(N, p, epsilon):
 
 **Note:** In production code - there should also be tests for the above function to ensure it is producing expected results given N, p, and epsilon.
 
-Using ``unittest.TestCase`` Framework
---------------------------------------
+### Using ``unittest.TestCase`` Framework
 
 ``unittest.TestCase`` is a class provided by the python ``unittest`` module. By constructing a class instance using inheritance of the ``TestCase`` class, we inherit a number of useful methods. However it does specify some conventions that need to be used to make it all work. A test setup method needs to be located in a method called: ``def setUp(self)`` and a test teardown methods needs to be located in a method called: ``def tearDown(self)``. Specifying these methods ensures a common setup is performed prior to running each test.  This relocates code from each test function and reduces the chances of error. 
 
@@ -326,8 +356,7 @@ class TestMcComputeStationaryKMRMarkovMatrix(unittest.TestCase):
         pass
 ```
 
-Using ``nose`` test functions
-------------------------------
+### Using ``nose`` test functions
 
 This example can also be written as nose ``test_`` functions. The required setup can be done in a ``setup_func()`` and then importing a ``with_setup`` decorator from ``nose.tools``. This decorator will then run the setup function before every test is performed. Nose also allows you to specify ``teardown_`` functions as a second argument to ``with_setup``.  
 
@@ -367,8 +396,7 @@ def test_left_eigen_vec():
 ```
 
 
-Using ``nose`` class based structures
--------------------------------------
+### Using ``nose`` class based structures
 
 Nose can also parse classes. As discussed in the ``unittest`` section in more complex test suites classes are useful for bringing structure to the code. While it is not a requirement to use ``unittest.TestCase`` in QuantEcon if you do choose to write tests in a class structure it can be helpful for cross readership to adopt the standard ``setUp()`` and ``tearDown()`` methods as used in ``unittest.TestCase``. The main benefit of using Class structures is to collect your tests into one logical space and allow easy parameter passing without resorting to ``global`` variables etc.
 
@@ -405,8 +433,7 @@ class TestMcComputeStationaryKMRMarkovMatrix():
         assert np.allclose(np.dot(self.v, self.P), self.v, atol=self.TOL) == True, "np.allclose(np.dot(v, P), v, atol=%s) != True" % self.TOL
 ```
 
-References
------------
+## References
 
 
 1. [Nose Documentation](https://nose.readthedocs.org/en/latest/) 
