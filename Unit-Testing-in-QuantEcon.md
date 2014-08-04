@@ -83,7 +83,7 @@ that your test suite is testing.
 
 While it's fine to construct your own logic and messaging using ``assert``
 statements as above, note that there are also many helpful pre-existing 
-methods available in other packages, such as   
+assertion methods available in other packages, such as   
 
 1. [unittest](https://docs.python.org/2/library/unittest.html#assert-methods)
 1. [numpy.testing](http://docs.scipy.org/doc/numpy/reference/routines.testing.html)
@@ -99,10 +99,14 @@ from numpy.testing import assert_allclose
 This particular function is useful in testing if an array matches a known
 solution, allowing for a degree of tolerance through the ``rtol=`` relative
 tolerance or ``atol=`` absolute tolerance keyword arguments. 
+
+
+
 ### Next Steps
 
-If you are new to writing tests, a useful next step would be to browse some of
-the files in ``quantecon/tests/`` and learn from these examples.
+To learn more, you can either read on below or 
+browse some of the files in ``quantecon/tests/`` and learn from these examples.
+
 
 
 
