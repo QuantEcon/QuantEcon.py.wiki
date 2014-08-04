@@ -67,32 +67,45 @@ To run the test suite, you need to type ``nosetests`` at the command line, or ``
 
 
 While it's fine to construct your own logic and messaging using ``assert``
-statements as above, note that there are also many pre-existing 
+statements as above, note that there are also many helpful pre-existing 
 methods available in other packages, such as   
 
 1. [unittest](https://docs.python.org/2/library/unittest.html#assert-methods)
 1. [numpy.testing](http://docs.scipy.org/doc/numpy/reference/routines.testing.html)
 1. [pandas.util](https://github.com/pydata/pandas/blob/master/pandas/util/testing.py)
 
-All of these packages are used throughout QuantEcon so it is safe to retrieved functions and methods from them directly using import statements such as:
+These packages are used throughout QuantEcon, so it is safe to retrieved
+functions and methods from them directly using import statements such as:
 
 ```python
 from numpy.testing import assert_allclose
 ```
 
-this particular function is very useful in testing if an array matches a known solution, allowing for a degree of tolerance through the ``rtol=`` relative tolerance or ``atol=`` absolute tolerance keyword arguments. 
+This particular function is useful in testing if an array matches a known
+solution, allowing for a degree of tolerance through the ``rtol=`` relative
+tolerance or ``atol=`` absolute tolerance keyword arguments. 
+
+### Test Function Names
+
+Perhaps the easiest way to write basic tests is using Nose test functions.
+When ``nose`` parses the repository looking for tests it will search for the
+following regular expression: ``?:^|[\\b_\\.-])[Tt]est``. What this means is
+that your function name must contain ``test`` or ``Test`` either at a word
+boundary such as ``test_somethinghere``, ``somethinghere_test``, or
+``TestSomethingHere`` etc. It will also match names that have ``test`` or
+``Test`` following a `-` or `_`. 
+
+When naming your test function or class, remember to use PEP8 convention, as
+reading files that are similarly formated is less tiresome. Also make sure
+your clearly indicate what part of a module (be it a function or class etc.)
+that your test suite is testing. 
 
 
-Example 1: A Basic Test
-============================
+## Example 1: A Basic Test
 
-It is typically most convenient to write basic tests using nose test functions. When ``nose`` parses the repository looking for tests it will search for the following regular expression: ``?:^|[\\b_\\.-])[Tt]est``. What this means is that your function name must contain ``test`` or ``Test`` either at a word boundary such as ``test_somethinghere``, ``somethinghere_test``, or ``TestSomethingHere`` etc. It will also match names that have ``test`` or ``Test`` following a `-` or `_`. 
-
-When naming your test function or class, remember to use PEP8 convention, as reading files that are similarly formated is less tiresome. Also make sure your clearly indicate what part of a module (be it a function or class etc.) that your test suite is testing. 
-
-Let's write a basic test for the ``mc_compute_startionary`` function from the ``mc_tools.py`` module.  
-
-We will use a known matrix to compute it's stationary distribution.  
+Let's now look at an extended example,  concerning a basic test for the
+``mc_compute_startionary`` function from the ``mc_tools.py`` module.  
+We will use a known matrix and compute it's stationary distribution.  
 
 $$$ 
 P = \begin{matrix}
