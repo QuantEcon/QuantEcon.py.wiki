@@ -14,16 +14,12 @@ The QuantEcon package uses [Nose](https://nose.readthedocs.org/en/latest/) to ma
 We adhere to some conventions to facilitate ease of maintenance and
 management of test cases. The main conventions are as follows:
 
-1. The location of test ``.py`` files is: ``quantecon/tests/``
-2. Test files should be prepended with ``test_`` followed by module name (e.g.,  tests for ``asset_pricing.py`` should be found in ``quantecon/tests/test_asset_pricing.py``).
-3. Test files may contain ``unittest`` classes such and/or simpler ``def test_function()`` definitions which are made available by Nose.
+1. Tests live in Python files, which in turn live in ``quantecon/tests/``
+2. These test files should be prepended with ``test_`` followed by module name (e.g.,  tests for ``asset_pricing.py`` should be found in ``quantecon/tests/test_asset_pricing.py``).
+3. Test files may contain either traditional Python ``unittest`` classes or the simpler ``def test_function()`` style tests made available by Nose.
 
 If you use Nose style test functions, please refer to the test name
 conventions discussed below so that nose can identify them as tests.
-
-If you are new to writing tests, a useful next step would be to browse some of
-the files in ``quantecon/tests/`` and learn from these examples.
-
 
 
 ## Test Fundamentals
@@ -99,6 +95,11 @@ from numpy.testing import assert_allclose
 This particular function is useful in testing if an array matches a known
 solution, allowing for a degree of tolerance through the ``rtol=`` relative
 tolerance or ``atol=`` absolute tolerance keyword arguments. 
+### Next Steps
+
+If you are new to writing tests, a useful next step would be to browse some of
+the files in ``quantecon/tests/`` and learn from these examples.
+
 
 
 
