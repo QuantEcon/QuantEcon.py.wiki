@@ -36,7 +36,7 @@ def test_equal(a,b):
     # Communicate what this Test Does In the DocString #
     This tests for equality between two arguments a and b
     '''
-    assert a==b, "Test failed: Arguments are not equal." (a,b)
+    assert a==b, "Test failed: Arguments are not equal." 
 ```
 
 If ``a=2`` and ``b=1`` then this test would fail and raise an
