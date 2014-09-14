@@ -20,7 +20,7 @@ Activate the `quantecon-dev` environment:
 ### Step 4:
 Change into your local copy of the `quantecon` repo.  For example, on a UNIX-like system, type
 
-    $ cd /PATH/TO/LOCAL/CLONE/quant-econ
+    $ cd /PATH/TO/LOCAL/CLONE/
 
 ### Step 5:
 Install your local version of quantecon.  If you're at the top of the repo directory tree (where the file setup.py exists) they type
