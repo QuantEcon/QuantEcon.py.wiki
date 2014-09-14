@@ -2,7 +2,7 @@
 
 One of the advantages of the Anaconda Python environment is that it is cheap to set up (and discard) Python environments for development versions of packages and populate them with your favorite scientific tools.  For example, if you're working on `QuantEcon` you might find it useful to set up an environment (containing NumPy, SciPy, etc.) that uses your development version rather than the default one.  This facilitates contributing to `QuantEcon` without worrying about corrupting the Python environment on which your other work depends.
 
-Googling will locate plenty of tutorials on setting up Conda environments but here's a quick start:
+Googling will locate plenty of tutorials on setting up Conda environments but here's a quick start.  It assumes that you've already installed Anaconda
 
 ### Step 1:
 [Fork and clone](https://help.github.com/articles/fork-a-repo) a copy of the `quant-econ` repository on to your local machine.
