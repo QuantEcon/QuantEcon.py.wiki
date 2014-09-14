@@ -8,7 +8,7 @@ Googling will locate plenty of tutorials on setting up Conda environments but he
 [Fork and clone](https://help.github.com/articles/fork-a-repo) a copy of the `quant-econ` repository on to your local machine.
 
 ### Step 2:
-Create a `conda` environment called `quantecon-dev` (say) 
+Create a `conda` environment called `quantecon-dev` (say) by opening a terminal and typing
 
     $ conda create -n quantecon-dev anaconda
 
