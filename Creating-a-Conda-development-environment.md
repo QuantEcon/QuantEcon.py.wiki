@@ -4,25 +4,25 @@ One of the advantages of the Anaconda Python environment is that it is cheap to 
 
 Googling will locate plenty of tutorials on setting up Conda environments but here's a quick start.  It assumes that you've already installed Anaconda
 
-### Step 1:
+#### Step 1:
 [Fork and clone](https://help.github.com/articles/fork-a-repo) a copy of the `quant-econ` repository on to your local machine.
 
-### Step 2:
+#### Step 2:
 Create a `conda` environment called `quantecon-dev` (say) by opening a terminal and typing
 
     $ conda create -n quantecon-dev anaconda
 
-### Step 3:
+#### Step 3:
 Activate the `quantecon-dev` environment:
 
     $ source activate quantecon-dev
 
-### Step 4:
+#### Step 4:
 Change into your local copy of the `quantecon` repo.  For example, on a UNIX-like system, type
 
     $ cd /PATH/TO/LOCAL/CLONE/
 
-### Step 5:
+#### Step 5:
 Install your local version of quantecon.  If you're at the top of the repo directory tree (where the file setup.py exists) they type
 
     $ python setup.py install
