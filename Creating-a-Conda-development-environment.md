@@ -38,3 +38,6 @@ To shift back to your default Python environment type
 
     $ source deactivate
 
+## Deleting environments:
+
+    $ conda remove -n quantecon-dev --all
