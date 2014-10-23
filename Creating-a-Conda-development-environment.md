@@ -28,7 +28,7 @@ Install your local version of quantecon.  If you're at the top of the repo direc
     $ python setup.py install
 
 
-## Switching between environments:
+## Other useful commands
 
 To switch into the `quantecon-dev` Conda environment:
 
@@ -38,6 +38,11 @@ To shift back to your default Python environment type
 
     $ source deactivate
 
-## Deleting environments:
+To delete the environ type
 
     $ conda remove -n quantecon-dev --all
+
+To list all environments try
+
+    $ conda info -e
+
