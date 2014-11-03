@@ -1,14 +1,15 @@
 # Code Documentation
 
-Within the QuantEcon library we would like to maintain a simple and consistent format for inline documentation, known in the Python world as *docstrings*. The format we would like to use is inspired from the `numpy` and `scipy` teams and is used in many popular packages. The format we will use is known as [numpydoc](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt). Adhering to this standard will serve many purposes:
+Within the QuantEcon library we wish to maintain a simple and consistent format for inline documentation, known in the Python world as *docstrings*. The format we use is known as [numpydoc](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt).  It was developed by the `numpy` and `scipy` teams and is used in many popular packages. Adhering to this standard helps us
 
 * Provide a sense of consistency throughout the library
 * Give users instant access to necessary information at the interpreter prompt (either via the built-in python function `help(object_name)` or the ipython `object_name?`)
 * Allow us to easily and automatically generate a reference manual using sphinx's `autodoc` and `apidoc` functionality.
 
+
 ## Summary
 
-For a detailed description of the `numpydoc` standard, see [numpy's actual description](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt#documenting-classes) of the style. This should be read by each developer to make sure we understand exactly what is required and what other options we have while documenting. I will summarize the key components of that document in this file.
+For a detailed description of the `numpydoc` standard, see [numpy's actual description](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt#documenting-classes) of the style. This should be read by each developer to make sure we understand exactly what is required and what other options we have while documenting. Here is a summary of the key components of that document:
 
 `numpydoc` style docstrings are written in [restructured text](http://docutils.sourceforge.net/rst.html).  They are composed of a short description of the object followed by a few required and optional sections. For functions and methods, these sections are:
 
@@ -146,6 +147,9 @@ The `numpydoc` standard for documenting classes is very similar. The key compone
 3. An `Attributes` section that describes all the attributes of the class. This replaces the `Returns` section we saw above for functions and methods.
 4. Any of the optional sections outlined above in addition to an optional section describing the `Methods` that are implemented specifically for this class.
 
+
+**Remark** There is often overlap between the parameter list and the attribute list.  To avoid repetition attributes already discussed in the parameter list can be entered in the attributes list in the form `a, b, c : see Parameters`.  An example is given below.
+
 ## Examples
 
 Below I will provide some examples. These are copied and pasted from the source of some code we are already using, or will soon be using from within QuantEcon. For additional examples, see these two references:
@@ -209,12 +213,7 @@ class SmolyakGrid(object):
 
     Attributes
     ----------
-    d : scalar(int)
-        This is the dimension of grid that you are building
-
-    mu : scalar(int)
-        mu is a parameter that defines the fineness of grid that we
-        want to build
+    d, mu : see Parameters
 
     lb : array_like(float, ndim=2)
         This is an array of the lower bounds for each dimension
