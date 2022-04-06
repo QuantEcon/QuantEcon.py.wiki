@@ -1,5 +1,17 @@
 This page documents setting up a new release
 
+# PyPI via Tagged Release
+
+Any `collaborator` of this repository can setup a new release to PyPI using tagged releases. You don't need to be a PyPI maintainer as the GitHub action makes use of a PyPI token.
+
+1. Setup a PR to a) update `version`, and b) update `CHANGELOG`
+2. After `CI` checks are completed, this PR can be merged
+3. Tag a new release on GitHub using the standard major,minor,bug fix version system such as `v0.5.2`
+
+This will cause the `CI` to run and once passed it will publish the new package to PyPI using `flit`
+
+[Review and Deprecate Below]
+
 # PyPI
 
 To issue a new release of `QuantEcon.py` through PyPI you should follow these steps:
